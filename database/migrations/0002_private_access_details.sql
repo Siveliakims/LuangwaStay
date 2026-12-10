@@ -15,7 +15,7 @@ for select to authenticated
 using (
   exists (
     select 1 from public.bookings b
-    where b.listing_id = listing_id
+    where b.listing_id = public.listing_private_details.listing_id
       and b.guest_id = (select auth.uid())
       and b.status = 'confirmed'
   )
@@ -47,7 +47,7 @@ for select to authenticated
 using (
   exists (
     select 1 from public.bookings b
-    where b.listing_id = listing_id
+    where b.listing_id = public.listing_access_details.listing_id
       and b.guest_id = (select auth.uid())
       and b.status = 'confirmed'
       and now() >= (b.check_in::timestamp - interval '24 hours')
