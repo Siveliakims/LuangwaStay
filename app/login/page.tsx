@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 
 type Method = "email" | "phone";
@@ -10,7 +10,6 @@ type Mode = "signin" | "signup";
 
 export default function LoginPage() {
   const router = useRouter();
-  const searchParams = useSearchParams();
   const [method, setMethod] = useState<Method>("email");
   const [mode, setMode] = useState<Mode>("signin");
   const [phoneStep, setPhoneStep] = useState<"enter" | "verify">("enter");
@@ -112,7 +111,6 @@ export default function LoginPage() {
         <h1>{mode === "signin" ? "Welcome back." : "Create your account."}</h1>
         <p className="auth-intro">Sign in once to manage your stays or host accommodation.</p>
 
-        {searchParams.get("error") && <p className="form-error">Sign-in could not be completed. Please try again.</p>}
         {error && <p className="form-error">{error}</p>}
         {message && <p className="form-message">{message}</p>}
 
