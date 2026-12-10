@@ -135,3 +135,48 @@ button, input, select { font: inherit; }
   .account-action-grid { grid-template-columns: 1fr; }
   .host-invite { align-items: flex-start; flex-direction: column; }
 }
+
+.page-hero { padding: 82px 0; color: white; background: linear-gradient(90deg, rgba(13,39,30,.88), rgba(13,39,30,.45)), url("https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1800&q=80") center/cover; }
+.page-hero h1 { margin: 0 0 12px; font: 500 clamp(42px, 6vw, 60px)/1.05 "Playfair Display", serif; }
+.page-hero p { max-width: 590px; color: #e2e8e2; }
+.listing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.listing-card { overflow: hidden; border: 1px solid var(--line); background: white; transition: .2s; }
+.listing-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+.listing-card-image { position: relative; height: 210px; background: linear-gradient(135deg, #e5e7dc, #c7d2c6); }
+.listing-card-image span { position: absolute; top: 14px; left: 14px; padding: 5px 9px; background: var(--paper); color: var(--green); font-size: 10px; font-weight: 700; text-transform: uppercase; }
+.listing-card-body { padding: 19px; }
+.listing-card-body small { color: var(--gold); font-size: 11px; font-weight: 700; }
+.listing-card-body h2 { margin: 5px 0 8px; color: var(--green); font: 600 22px "Playfair Display", serif; }
+.listing-card-body p { min-height: 40px; color: var(--muted); font-size: 12px; }
+.listing-card-meta { display: flex; justify-content: space-between; gap: 10px; align-items: center; border-top: 1px solid var(--line); padding-top: 13px; font-size: 11px; }
+.listing-card-meta strong { color: var(--green); }
+.listing-card-meta strong span { color: var(--muted); font-weight: 400; }
+.listing-card-meta > span { color: var(--muted); }
+.stay-detail { display: grid; grid-template-columns: 1.5fr .8fr; gap: 40px; margin-top: 25px; }
+.stay-detail-main h1, .editorial-title { margin: 0 0 15px; color: var(--green); font: 500 clamp(36px, 5vw, 54px)/1.1 "Playfair Display", serif; }
+.stay-detail-main h2 { margin: 30px 0 8px; color: var(--green); font: 500 27px "Playfair Display", serif; }
+.stay-detail-main p { color: var(--muted); }
+.stay-detail-facts { font-size: 13px; }
+.stay-detail-placeholder { display: grid; place-items: center; min-height: 310px; margin-top: 22px; padding: 25px; background: var(--cream); color: var(--muted); text-align: center; font-size: 13px; }
+.stay-booking-card { position: sticky; top: 110px; height: max-content; padding: 25px; border: 1px solid var(--line); background: white; box-shadow: var(--shadow); }
+.stay-booking-card > strong { color: var(--green); font-size: 22px; }
+.stay-booking-card > strong span { color: var(--muted); font-size: 12px; font-weight: 400; }
+.stay-booking-card p, .stay-booking-card small { display: block; color: var(--muted); font-size: 12px; }
+.stay-booking-card small { margin-top: 14px; }
+.host-list { border: 1px solid var(--line); }
+.host-list-row { display: flex; justify-content: space-between; align-items: center; gap: 15px; padding: 18px 20px; border-bottom: 1px solid var(--line); }
+.host-list-row:last-child { border-bottom: 0; }
+.host-list-row div { display: grid; gap: 4px; }
+.host-list-row strong { color: var(--green); }
+.host-list-row span { color: var(--muted); font-size: 12px; }
+.status-pill { padding: 5px 10px; background: var(--cream); color: var(--green) !important; font-size: 10px !important; text-transform: uppercase; }
+.listing-wizard-card { max-width: 680px; margin: 0 auto; }
+.listing-wizard-card h1 { margin: 0 0 10px; color: var(--green); font: 500 40px "Playfair Display", serif; }
+.wizard-price-row { display: grid; grid-template-columns: 1.5fr 1fr; gap: 14px; }
+.narrow-content { max-width: 760px; }
+.narrow-content p { color: var(--muted); }
+.destination-placeholder { max-width: 520px; margin-top: 30px; padding: 28px; background: var(--cream); }
+.destination-placeholder h2 { margin: 0; color: var(--green); font: 500 28px "Playfair Display", serif; }
+.destination-placeholder p { color: var(--muted); }
+@media (max-width: 900px) { .listing-grid { grid-template-columns: repeat(2, 1fr); } .stay-detail { grid-template-columns: 1fr; } .stay-booking-card { position: static; } }
+@media (max-width: 600px) { .listing-grid, .wizard-price-row { grid-template-columns: 1fr; } .page-hero { padding: 65px 0; } .host-list-row { align-items: flex-start; flex-direction: column; } }
