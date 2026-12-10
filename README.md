@@ -35,6 +35,8 @@ The initial repository foundation and database migration are being established i
 
 ## Current implementation milestone
 
+Validation workflow: typecheck, lint and production build are configured in GitHub Actions.
+
 - Next.js App Router foundation and LuangwaStay visual system.
 - Supabase browser/server clients and session-refresh middleware.
 - Email/password, Google OAuth and SMS OTP sign-in flows (provider credentials and dashboard settings are still required).
