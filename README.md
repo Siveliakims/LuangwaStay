@@ -32,3 +32,16 @@ Never put a Supabase service-role key in browser-exposed environment variables.
 ## Delivery status
 
 The initial repository foundation and database migration are being established in phases. Do not treat the project as production-ready until authentication, authorization, booking concurrency, payment confirmation, operational monitoring and deployment have been tested.
+
+## Current implementation milestone
+
+- Next.js App Router foundation and LuangwaStay visual system.
+- Supabase browser/server clients and session-refresh middleware.
+- Email/password, Google OAuth and SMS OTP sign-in flows (provider credentials and dashboard settings are still required).
+- Unified guest/host role model with secure host-onboarding RPC.
+- Initial listing draft creation flow.
+- Public stay discovery reads published listings only.
+- PostgreSQL schema with RLS on every public table, unit-level date-overlap protection, and separate privacy rules for confirmed-booking address details and arrival-day access details.
+- Direct guest-to-host payment records and a separate host commission ledger.
+
+The application is under active development. Booking creation/approval RPCs, payment-proof workflow, complete listing wizard, messaging, guest/host dashboards, admin tooling, storage policies, and end-to-end security tests remain to be implemented before production use.
