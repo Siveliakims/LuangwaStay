@@ -47,11 +47,18 @@ create table public.host_profiles (
   user_id uuid primary key references auth.users(id) on delete cascade,
   host_type text not null default 'individual' check (host_type in ('individual','business')),
   business_name text,
-  tax_id text,
   bio text,
   onboarding_status public.host_onboarding_status not null default 'not_started',
   response_rate numeric(5,2),
   average_response_minutes integer,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create table public.host_private_details (
+  user_id uuid primary key references public.host_profiles(user_id) on delete cascade,
+  tax_id text,
+  legal_name text,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
@@ -160,7 +167,8 @@ create table public.listing_units (
   currency char(3) not null default 'ZMW' check (currency ~ '^[A-Z]{3}$'),
   is_active boolean not null default true,
   created_at timestamptz not null default now(),
-  updated_at timestamptz not null default now()
+  updated_at timestamptz not null default now(),
+  unique (id, listing_id)
 );
 
 create table public.availability_blocks (
@@ -179,7 +187,7 @@ create table public.availability_blocks (
 create table public.bookings (
   id uuid primary key default gen_random_uuid(),
   listing_id uuid not null references public.listings(id) on delete restrict,
-  unit_id uuid references public.listing_units(id) on delete restrict,
+  unit_id uuid not null,
   host_id uuid not null references public.host_profiles(user_id) on delete restrict,
   guest_id uuid not null references auth.users(id) on delete restrict,
   check_in date not null,
@@ -207,9 +215,10 @@ create table public.bookings (
   updated_at timestamptz not null default now(),
   constraint booking_valid_dates check (check_out > check_in),
   constraint booking_amounts_reconcile check (abs(total_amount - (nightly_subtotal + cleaning_fee + service_fee - discount_amount)) < 0.02),
-  constraint booking_host_net_reconcile check (abs(host_net_amount - (total_amount - platform_commission_amount)) < 0.02),
+  constraint booking_host_net_reconcile check (abs(host_net_amount - total_amount) < 0.02),
+  constraint booking_unit_belongs_to_listing foreign key (unit_id, listing_id) references public.listing_units(id, listing_id) on delete restrict,
   constraint booking_no_overlapping_active_dates exclude using gist (
-    listing_id with =,
+    unit_id with =,
     daterange(check_in, check_out, '[)') with &&
   ) where (status in ('pending','confirmed'))
 );
@@ -390,6 +399,7 @@ alter table public.profiles enable row level security;
 alter table public.user_roles enable row level security;
 alter table public.host_profiles enable row level security;
 alter table public.host_payment_methods enable row level security;
+alter table public.host_private_details enable row level security;
 alter table public.listings enable row level security;
 alter table public.listing_private_details enable row level security;
 alter table public.listing_photos enable row level security;
@@ -415,8 +425,8 @@ create policy "profiles_update_self" on public.profiles for update to authentica
 create policy "roles_select_self" on public.user_roles for select to authenticated using (user_id = (select auth.uid()));
 -- Role grants/revocations are server-controlled; no client insert/update/delete policies.
 
-create policy "host_profiles_select_public_approved" on public.host_profiles for select to anon, authenticated using (onboarding_status = 'approved');
 create policy "host_profiles_select_owner" on public.host_profiles for select to authenticated using (user_id = (select auth.uid()));
+create policy "host_private_details_owner_read" on public.host_private_details for select to authenticated using (user_id = (select auth.uid()));
 -- Host onboarding mutations will be performed through validated server functions; no direct client write policy.
 
 create policy "host_payment_methods_select_owner" on public.host_payment_methods for select to authenticated using (host_id = (select auth.uid()));
@@ -510,8 +520,13 @@ from anon, authenticated;
 
 grant select on public.listings, public.listing_photos, public.listing_amenities,
   public.amenities, public.listing_units, public.availability_blocks,
-  public.host_profiles, public.reviews to anon, authenticated;
-grant select, update on public.profiles to authenticated;
+  public.reviews to anon, authenticated;
+grant select on public.host_profiles to authenticated;
+grant select on public.host_private_details to authenticated;
+grant select on public.profiles to authenticated;
+grant update (full_name, display_name, avatar_url, bio, languages, hometown,
+  preferred_currency, preferred_language, email_notifications, sms_notifications,
+  push_notifications, promotions_opt_in) on public.profiles to authenticated;
 grant select on public.wishlists, public.wishlist_items to authenticated;
 grant insert, update, delete on public.wishlists, public.wishlist_items to authenticated;
 grant select on public.bookings, public.booking_payment_records,
